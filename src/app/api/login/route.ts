@@ -5,7 +5,7 @@ import bcrypt from "bcrypt";
 import { isDev } from "@/utils/func";
 import { createSession } from "@/utils/sessions";
 
-export async function POST(req: NextRequest, res: NextResponse) {
+export async function POST(req: NextRequest) {
   let body: unknown;
   const dummyHash = bcrypt.hash("dummy-password-for-timing", 12);
 

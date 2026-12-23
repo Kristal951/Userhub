@@ -1,10 +1,11 @@
 import { db } from "@/prisma/db";
 import { isDev } from "@/utils/func";
 import { getSessionUserId } from "@/utils/sessions";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
-export async function GET(req: NextRequest, res: NextResponse) {
+export async function GET() {
   const userId = await getSessionUserId();
+  
   if (!userId) {
     return NextResponse.json(
       {
