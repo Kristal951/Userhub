@@ -3,6 +3,7 @@ import { loginSchema } from "@/utils/definitions";
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
 import { isDev } from "@/utils/func";
+import { createSession } from "@/utils/sessions";
 
 export async function POST(req: NextRequest, res: NextResponse) {
   let body: unknown;
@@ -67,6 +68,8 @@ export async function POST(req: NextRequest, res: NextResponse) {
       );
     }
 
+    await createSession(user?.id);
+
     const { passwordHash: _, ...safeUser } = user;
 
     return NextResponse.json({
@@ -74,18 +77,17 @@ export async function POST(req: NextRequest, res: NextResponse) {
       message: "Login successful",
       user: safeUser,
     });
-    
   } catch (error) {
     if (isDev()) console.log(error);
-  }
 
-  return NextResponse.json(
-    {
-      success: false,
-      message: "Server error",
-    },
-    {
-      status: 500,
-    },
-  );
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Server error",
+      },
+      {
+        status: 500,
+      },
+    );
+  }
 }

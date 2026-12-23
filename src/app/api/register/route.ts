@@ -3,6 +3,7 @@ import bcrypt from "bcrypt";
 import { registerUserSchema } from "@/utils/definitions";
 import { isDev } from "@/utils/func";
 import { db } from "@/prisma/db";
+import { createSession } from "@/utils/sessions";
 
 export async function POST(req: NextRequest) {
   let body: unknown;
@@ -41,9 +42,12 @@ export async function POST(req: NextRequest) {
       passwordHash,
     });
 
+    await createSession(user?.id);
+
     return NextResponse.json(
       {
         success: true,
+        message: 'Signup successful',
         user: {
           id: user.id,
           email: user.email,
@@ -54,9 +58,7 @@ export async function POST(req: NextRequest) {
       },
       { status: 201 },
     );
-    
   } catch (error) {
-
     const { sqlState, constraint } = error as {
       sqlState?: string;
       constraint?: string;
