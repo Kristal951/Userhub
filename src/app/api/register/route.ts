@@ -1,10 +1,22 @@
-import { registerUserSchema } from "@/utils/definitions";
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
+import { registerUserSchema } from "@/utils/definitions";
 import { isDev } from "@/utils/func";
+import { db } from "@/prisma/db";
 
-export async function POST(req: NextRequest, res: NextResponse) {
-  const parsed = registerUserSchema.safeParse(req.body);
+export async function POST(req: NextRequest) {
+  let body: unknown;
+
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json(
+      { success: false, message: "Invalid JSON body" },
+      { status: 400 },
+    );
+  }
+
+  const parsed = registerUserSchema.safeParse(body);
 
   if (!parsed.success) {
     return NextResponse.json(
@@ -13,26 +25,74 @@ export async function POST(req: NextRequest, res: NextResponse) {
         message: "Validation failed",
         error: parsed.error.issues,
       },
-      {
-        status: 400,
-      },
+      { status: 400 },
     );
   }
 
   try {
-    const { fullname, username, email, password, confirmPassword } =
-      parsed.data;
+    const { fullname, username, email, password } = parsed.data;
 
-    const hashedPassword = await bcrypt.hash(password, 12);
+    const passwordHash = await bcrypt.hash(password, 12);
+
+    const user = await db.orm.public.User.create({
+      fullname,
+      username,
+      email,
+      passwordHash,
+    });
+
+    return NextResponse.json(
+      {
+        success: true,
+        user: {
+          id: user.id,
+          email: user.email,
+          username: user.username,
+          fullname: user.fullname,
+          createdAt: user.createdAt,
+        },
+      },
+      { status: 201 },
+    );
     
   } catch (error) {
-    if (isDev()) {
-      console.log(error);
+
+    const { sqlState, constraint } = error as {
+      sqlState?: string;
+      constraint?: string;
+    };
+
+    if (sqlState === "23505") {
+      const field = constraint?.includes("email")
+        ? "email"
+        : constraint?.includes("username")
+          ? "username"
+          : null;
+
+      const messages = {
+        email: "This email is already registered",
+        username: "This username is already taken",
+      };
+
+      return NextResponse.json(
+        {
+          success: false,
+          field,
+          message: field
+            ? messages[field]
+            : "Email or username is already taken",
+        },
+        { status: 409 },
+      );
     }
 
-    return NextResponse.json({
-      success: false,
-      message: "Server error",
-    });
+    if (isDev()) {
+      console.error(error);
+    }
+
+    return NextResponse.json(
+      { success: false, message: "Server error" },
+      { status: 500 },
+    );
   }
 }
