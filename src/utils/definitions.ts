@@ -32,4 +32,17 @@ export const registerUserSchema = z
     path: ["confirmPassword"],
   });
 
+export const loginSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .pipe(z.email("Please enter a valid email address.")),
+  password: z
+    .string()
+    .min(8, "Password must contain at least 8 characters.")
+    .max(128, "Password must not exceed 128 characters."),
+});
+
+export type LoginSchemaInput = z.infer<typeof loginSchema>;
 export type RegisterUserSchemaInput = z.infer<typeof registerUserSchema>;
