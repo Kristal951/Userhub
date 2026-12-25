@@ -10,9 +10,10 @@ export async function POST(req: NextRequest) {
   const dummyHash = bcrypt.hash("dummy-password-for-timing", 12);
 
   try {
-    body = await req.json();
+    const payload = await req.json();
+    body = payload.data
   } catch (error) {
-    NextResponse.json(
+    return NextResponse.json(
       {
         success: false,
         message: "Invalid request body.",
@@ -38,7 +39,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { email, password } = parsed.data;
+    const { email, password, rememberMe } = parsed.data;
 
     const user = await db.orm.public.User.where({ email: email })
       .select(
@@ -68,7 +69,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await createSession(user?.id);
+    await createSession(user.id, rememberMe);
 
     const { passwordHash: _, ...safeUser } = user;
 

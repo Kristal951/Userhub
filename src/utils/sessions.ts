@@ -12,12 +12,17 @@ function getKey() {
   return new TextEncoder().encode(secret);
 }
 
-export async function createSession(userId: string) {
+export async function createSession(
+  userId: string,
+  rememberMe: boolean = false,
+) {
+  const maxAge = rememberMe ? 60 * 60 * 24 * 30 : 60 * 60 * 24;
+
   const token = await new SignJWT({})
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(userId)
     .setIssuedAt()
-    .setExpirationTime(`${MAX_AGE}s`)
+    .setExpirationTime(`${maxAge}s`)
     .sign(getKey());
 
   (await cookies()).set(COOKIE_NAME, token, {
@@ -25,7 +30,7 @@ export async function createSession(userId: string) {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: MAX_AGE,
+    ...(rememberMe && { maxAge }),
   });
 }
 
@@ -41,7 +46,7 @@ export async function getSessionUserId(): Promise<string | null> {
     });
     return payload.sub ?? null;
   } catch {
-    return null; 
+    return null;
   }
 }
 

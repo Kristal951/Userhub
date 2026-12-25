@@ -10,6 +10,7 @@ export const registerUserSchema = z
     username: z
       .string()
       .trim()
+      .toLowerCase()
       .min(3, "Username must contain at least 3 characters.")
       .max(30, "Username cannot exceed 30 characters.")
       .regex(
@@ -42,6 +43,7 @@ export const loginSchema = z.object({
     .string()
     .min(8, "Password must contain at least 8 characters.")
     .max(128, "Password must not exceed 128 characters."),
+  rememberMe: z.boolean().default(false),
 });
 
 export type LoginSchemaInput = z.infer<typeof loginSchema>;

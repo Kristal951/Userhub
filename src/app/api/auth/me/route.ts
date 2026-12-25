@@ -39,6 +39,7 @@ export async function GET() {
       success: true,
       user,
     });
+    
   } catch (error) {
     if (isDev()) {
       console.log(error);

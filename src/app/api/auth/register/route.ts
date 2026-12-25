@@ -9,7 +9,8 @@ export async function POST(req: NextRequest) {
   let body: unknown;
 
   try {
-    body = await req.json();
+    const payload = await req.json();
+    body = payload.data
   } catch {
     return NextResponse.json(
       { success: false, message: "Invalid JSON body" },
