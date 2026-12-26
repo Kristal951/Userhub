@@ -10,6 +10,9 @@ model User {
   username     String?            @unique
   fullname     String?
   passwordHash String
+  phone        String
+  profile      String?
+  bio          String?
   createdAt    DateTime           @default(now()) @onCreate(now())
   updatedAt    temporal.UpdatedAt
 

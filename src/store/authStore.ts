@@ -1,5 +1,11 @@
 import { API } from "@/utils/api";
-import { AuthStore, LoginData, RegisterData } from "@/utils/types";
+import {
+  AuthStore,
+  ChangePasswordData,
+  EditProfileData,
+  LoginData,
+  RegisterData,
+} from "@/utils/types";
 import axios from "axios";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -147,6 +153,59 @@ export const useAuthStore = create<AuthStore>()(
           };
         } finally {
           set({ isLoggingOut: false });
+        }
+      },
+
+      changePassword: async (data: ChangePasswordData) => {
+        set({ error: null });
+
+        try {
+          const response = await API.patch("/auth/change-password", { data });
+
+          set({ hasFetchedUser: true, error: null });
+
+          return {
+            success: response.data.success,
+            message: response.data.message,
+          };
+        } catch (error) {
+          const message = axios.isAxiosError(error)
+            ? error.response?.data?.message || "Password change failed."
+            : "An unexpected error occurred.";
+
+          set({ error: message });
+
+          return {
+            success: false,
+            message,
+          };
+        }
+      },
+
+      editProfile: async (data: EditProfileData) => {
+        set({ error: null });
+
+        try {
+          const response = await API.patch("/profile", { data })
+          console.log(response.data);
+
+          set({ user: response.data.user, hasFetchedUser: true, error: null });
+
+          return {
+            success: response.data.success,
+            message: response.data.message,
+          };
+        } catch (error) {
+          const message = axios.isAxiosError(error)
+            ? error.response?.data?.message || "Password change failed."
+            : "An unexpected error occurred.";
+
+          set({ error: message });
+
+          return {
+            success: false,
+            message,
+          };
         }
       },
     }),

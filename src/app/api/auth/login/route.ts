@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const payload = await req.json();
-    body = payload.data
+    body = payload.data;
   } catch (error) {
     return NextResponse.json(
       {
@@ -47,6 +47,8 @@ export async function POST(req: NextRequest) {
         "fullname",
         "email",
         "username",
+        "phone",
+        "bio",
         "passwordHash",
         "createdAt",
       )

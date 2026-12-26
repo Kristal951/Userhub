@@ -46,5 +46,55 @@ export const loginSchema = z.object({
   rememberMe: z.boolean().default(false),
 });
 
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z
+      .string()
+      .min(8, "Password must contain at least 8 characters.")
+      .max(128, "Password must not exceed 128 characters."),
+    newPassword: z
+      .string()
+      .min(8, "Password must contain at least 8 characters.")
+      .max(128, "Password must not exceed 128 characters."),
+    confirmNewPassword: z.string(),
+  })
+  .refine((data) => data.newPassword === data.confirmNewPassword, {
+    message: "New passwords do not match.",
+    path: ["confirmNewPassword"],
+  });
+
+export const editProfileSchema = z
+  .object({
+    fullname: z
+      .string()
+      .trim()
+      .min(2, "Full name must contain at least 2 characters.")
+      .max(100, "Full name cannot exceed 100 characters."),
+    username: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .min(3, "Username must contain at least 3 characters.")
+      .max(30, "Username cannot exceed 30 characters.")
+      .regex(
+        /^[a-z0-9_]+$/,
+        "Username can only contain letters, numbers and underscores.",
+      ),
+   phone: z
+  .string()
+  .trim()
+  .regex(
+    /^(?:0[789]\d{9}|\+?[1-9]\d{7,14})$/,
+    "Invalid phone number."
+  )
+      .or(z.literal("")),
+    bio: z.string().trim().max(500, "Bio cannot exceed 500 characters."),
+  })
+  .partial()
+  .refine((data) => Object.values(data).some((value) => value !== undefined), {
+    message: "At least one field must be provided.",
+  });
+
 export type LoginSchemaInput = z.infer<typeof loginSchema>;
 export type RegisterUserSchemaInput = z.infer<typeof registerUserSchema>;
+export type ChangePasswordSchemaInput = z.infer<typeof changePasswordSchema>;

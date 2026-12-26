@@ -15,17 +15,19 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     if (!hasFetchedUser && !loading) {
-      fetchUser().catch(console.error);
+      fetchUser().catch();
     }
   }, [fetchUser, hasFetchedUser, loading]);
 
   useEffect(() => {
     if (hasFetchedUser && !loading && !user) {
+       console.log('fetched and not loading and no user')
       router.replace("/auth");
     }
   }, [hasFetchedUser, loading, user, router]);
 
   if (loading || !hasFetchedUser || !user) {
+    console.log('loading and not fetched and no user')
     return (
       <div className="flex min-h-dvh w-full items-center justify-center bg-background">
         <Spinner />

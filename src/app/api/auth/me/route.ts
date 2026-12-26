@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   const userId = await getSessionUserId();
-  
+
   if (!userId) {
     return NextResponse.json(
       {
@@ -20,7 +20,15 @@ export async function GET() {
 
   try {
     const user = await db.orm.public.User.whereUnique({ id: userId })
-      .select("id", "email", "fullname", "username", "createdAt")
+      .select(
+        "id",
+        "email",
+        "fullname",
+        "username",
+        "phone",
+        "bio",
+        "createdAt",
+      )
       .first();
 
     if (!user) {
@@ -39,7 +47,6 @@ export async function GET() {
       success: true,
       user,
     });
-    
   } catch (error) {
     if (isDev()) {
       console.log(error);

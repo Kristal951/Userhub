@@ -6,6 +6,7 @@ import { AuthMode } from "@/utils/types";
 import { Eye, EyeOff, Lock, Mail, User, AtSign } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import { toast } from "sonner";
 
 const Register = ({ setMode }: { setMode: (mode: AuthMode) => void }) => {
   const [fullname, setFullname] = useState('')
@@ -41,11 +42,12 @@ const Register = ({ setMode }: { setMode: (mode: AuthMode) => void }) => {
       const res = await register(data);
 
       if (res.success) {
-        router.push('/dashboard')
+        toast.success(res.message);
+        router.replace("/dashboard");
+      } else {
+        toast.error(res.message);
       }
 
-    } catch (error) {
-      console.log(error)
     } finally {
       setLoading(false)
     }
