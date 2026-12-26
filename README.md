@@ -150,7 +150,7 @@ UserHub is deployed on Vercel, with PostgreSQL hosted on Supabase.
 Full-Stack Developer
 
 - GitHub: [GitHub Profile](https://github.com/kristal951)
-- Portfolio: [Kristal Dev](https://kristaldev-porrfolio.vercel.app)
+- Portfolio: [Kristal Dev](https://kristaldev-portfolio.vercel.app)
 
 ---
 
