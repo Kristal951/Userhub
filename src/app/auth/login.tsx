@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { AuthMode } from "@/utils/types";
 import { useRouter } from "next/navigation";
@@ -138,7 +137,7 @@ const Login = ({ setMode }: { setMode: (mode: AuthMode) => void }) => {
       </form>
 
       <div className="mt-6 border-t border-muted pt-5 text-center text-sm">
-        Don't have an account?{" "}
+        Don&apos;t have an account?{" "}
         <button
           type="button"
           className="font-semibold text-primary hover:underline"

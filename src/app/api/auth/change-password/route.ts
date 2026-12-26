@@ -12,7 +12,7 @@ export async function PATCH(req: NextRequest) {
   try {
     const payload = await req.json();
     body = payload.data;
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       {
         success: false,

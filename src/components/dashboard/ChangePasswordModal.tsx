@@ -1,11 +1,9 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { API } from "@/utils/api";
 import Spinner from "../ui/Spinner";
 import { useAuthStore } from "@/store/authStore";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
 import SuccessModal from "../ui/SuccessModal";
 import { Eye, EyeOff } from "lucide-react";
 

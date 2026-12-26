@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   try {
     const payload = await req.json();
     body = payload.data;
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       {
         success: false,
@@ -73,7 +73,15 @@ export async function POST(req: NextRequest) {
 
     await createSession(user.id, rememberMe);
 
-    const { passwordHash: _, ...safeUser } = user;
+    const safeUser = {
+      id: user.id,
+      fullname: user.fullname,
+      username: user.username,
+      email: user.email,
+      phone: user.phone,
+      bio: user.bio,
+      createdAt: user.createdAt,
+    };
 
     return NextResponse.json({
       success: true,

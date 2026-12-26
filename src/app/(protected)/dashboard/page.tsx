@@ -1,8 +1,6 @@
 "use client";
 
 import { useAuthStore } from "@/store/authStore";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { useState } from "react";
 import EditProfileModal from "@/components/dashboard/EditProfileModal";
 import { Modal } from "@/utils/types";
@@ -13,8 +11,7 @@ const cardClass =
   "rounded-2xl border border-slate-200 bg-white p-6 shadow-sm";
 
 const Dashboard = () => {
-  const router = useRouter();
-  const { user, logout, isLoggingOut } = useAuthStore();
+  const { user, isLoggingOut } = useAuthStore();
   const [openModal, setOpenModal] = useState<Modal | null>(null);
 
   const initials = user?.fullname
@@ -30,15 +27,6 @@ const Dashboard = () => {
       year: "numeric",
     })
     : "—";
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-      router.replace("/auth");
-    } catch (error) {
-      console.error("Logout failed:", error);
-    }
-  };
 
   return (
     <div className="min-h-dvh bg-background text-text">
@@ -57,7 +45,7 @@ const Dashboard = () => {
           </h1>
 
           <p className="mt-1 text-muted-foreground font-sans">
-            Welcome back! Here's your account overview.
+            Welcome back! Here&apos;s your account overview.
           </p>
         </div>
 

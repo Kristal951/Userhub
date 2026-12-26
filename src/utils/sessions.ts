@@ -2,7 +2,6 @@ import { cookies } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 
 const COOKIE_NAME = "session";
-const MAX_AGE = 60 * 60 * 24 * 7;
 
 function getKey() {
   const secret = process.env.SESSION_SECRET;

@@ -1,8 +1,7 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import { useAuthStore } from "@/store/authStore";
-import { API } from "@/utils/api";
 import { toast } from "sonner";
 import SuccessModal from "../ui/SuccessModal";
 
@@ -22,28 +21,15 @@ const EditProfileModal = ({ isOpen, onClose }: Props) => {
     const { user, editProfile } = useAuthStore();
 
     const [fields, setFields] = useState<Fields>({
-        fullname: "",
-        phone: "",
-        bio: "",
-        username: ''
+        fullname: user?.fullname ?? "",
+        phone: user?.phone ?? "",
+        bio: user?.bio ?? "",
+        username: user?.username ?? ''
     });
 
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState(false)
-
-    useEffect(() => {
-        if (isOpen && user) {
-            setFields({
-                fullname: user.fullname,
-                phone: user.phone ?? "",
-                bio: user.bio ?? "",
-                username: user.username ?? ''
-            });
-
-            setError("");
-        }
-    }, [isOpen, user]);
 
     const handleSave = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -114,7 +100,7 @@ const EditProfileModal = ({ isOpen, onClose }: Props) => {
                             onClose={() => setSuccess(false)}
                             title="Profile updated!"
                             description="Your personal information has been updated successfully."
-                            onAction={()=> setSuccess(false)}
+                            onAction={() => setSuccess(false)}
                         />
                     ) : (
                         <form onSubmit={handleSave} className="space-y-4">
@@ -210,8 +196,6 @@ const EditProfileModal = ({ isOpen, onClose }: Props) => {
                         </form>
                     )
                 }
-
-
             </div>
         </div>
     );

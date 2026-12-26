@@ -46,6 +46,7 @@ dist/
 .env.development.local
 .env.production
 .env.production.local
+!.env.example
 
 inferred.prisma
 verify.json
