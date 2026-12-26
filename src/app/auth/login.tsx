@@ -120,12 +120,12 @@ const Login = ({ setMode }: { setMode: (mode: AuthMode) => void }) => {
             Remember me
           </label>
 
-          <Link
+          {/* <Link
             href="/auth/forgot-password"
             className="font-medium text-primary hover:underline"
           >
             Forgot password?
-          </Link>
+          </Link> */}
         </div>
 
         <button
