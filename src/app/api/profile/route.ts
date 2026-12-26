@@ -11,7 +11,6 @@ export async function PATCH(req: NextRequest) {
     const payload = await req.json();
     body = payload.data;
 
-    console.log(body, 'bod')
   } catch {
     return NextResponse.json(
       {

@@ -187,8 +187,7 @@ export const useAuthStore = create<AuthStore>()(
 
         try {
           const response = await API.patch("/profile", { data })
-          console.log(response.data);
-
+          
           set({ user: response.data.user, hasFetchedUser: true, error: null });
 
           return {
