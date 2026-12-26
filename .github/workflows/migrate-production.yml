@@ -1,0 +1,38 @@
+name: Migrate Production Database
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: migrate-production
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check migrations
+        run: npx prisma migration check
+
+      - name: Apply production migrations
+        run: npx prisma db migrate --db "$DATABASE_URL"
+        env:
+          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
